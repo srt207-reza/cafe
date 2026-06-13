@@ -3,19 +3,40 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
+function jsonError(message: string, status = 400) {
+  return NextResponse.json({ error: message }, { status });
+}
+
 export async function GET() {
-  const categories = await prisma.category.findMany({
-    include: { items: true },
-    orderBy: { items: { _count: "desc" } },
-  });
-  return NextResponse.json(categories);
+  try {
+    const categories = await prisma.category.findMany({
+      include: { items: true },
+      orderBy: { name: "asc" },
+    });
+    return NextResponse.json(categories);
+  } catch (error) {
+    console.error("GET CATEGORIES ERROR:", error);
+    return jsonError("خطا در دریافت دسته‌بندی‌ها", 500);
+  }
 }
 
 export async function POST(req: Request) {
   const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!session) return jsonError("Unauthorized", 401);
 
-  const { name } = await req.json();
-  const category = await prisma.category.create({ data: { name } });
-  return NextResponse.json(category, { status: 201 });
+  try {
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") return jsonError("بدنه درخواست معتبر نیست");
+
+    const { name } = body as { name?: unknown };
+    if (!name || typeof name !== "string" || !name.trim()) {
+      return jsonError("نام دسته‌بندی معتبر نیست");
+    }
+
+    const category = await prisma.category.create({ data: { name: name.trim() } });
+    return NextResponse.json({ ...category, items: [] }, { status: 201 });
+  } catch (error) {
+    console.error("CREATE CATEGORY ERROR:", error);
+    return jsonError("خطا در ایجاد دسته‌بندی", 500);
+  }
 }

@@ -59,43 +59,33 @@
 
 /* ─── تم پایه: تاریک/طلایی (همیشه فعال) ─── */
 :root {
-  /* پس‌زمینه‌های تیره */
-  --background: oklch(0.1 0 0);           /* #0a0a0a */
-  --foreground: oklch(0.93 0.015 85);     /* کرم روشن با گرمای طلایی */
+  --background: oklch(0.1 0 0);
+  --foreground: oklch(0.93 0.015 85);
 
-  /* کارت‌ها */
-  --card: oklch(0.16 0 0);               /* #141414 */
+  --card: oklch(0.16 0 0);
   --card-foreground: oklch(0.93 0.015 85);
 
-  /* پاپ‌اور */
   --popover: oklch(0.14 0 0);
   --popover-foreground: oklch(0.93 0.015 85);
 
-  /* primary = طلایی */
-  --primary: oklch(0.78 0.15 85);        /* #e8a000 تقریباً */
-  --primary-foreground: oklch(0.1 0 0);  /* متن تیره روی دکمه طلایی */
+  --primary: oklch(0.78 0.15 85);
+  --primary-foreground: oklch(0.1 0 0);
 
-  /* secondary */
   --secondary: oklch(0.2 0 0);
   --secondary-foreground: oklch(0.85 0.01 85);
 
-  /* muted */
   --muted: oklch(0.18 0 0);
-  --muted-foreground: oklch(0.6 0.01 85);  /* متن خاکستری گرم */
+  --muted-foreground: oklch(0.6 0.01 85);
 
-  /* accent = طلایی ملایم */
   --accent: oklch(0.22 0.03 85);
   --accent-foreground: oklch(0.85 0.08 85);
 
-  /* destructive */
   --destructive: oklch(0.62 0.22 27);
 
-  /* border و input */
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 12%);
-  --ring: oklch(0.78 0.15 85);            /* ring طلایی */
+  --ring: oklch(0.78 0.15 85);
 
-  /* چارت‌ها */
   --chart-1: oklch(0.78 0.15 85);
   --chart-2: oklch(0.65 0.12 85);
   --chart-3: oklch(0.5 0.08 85);
@@ -104,7 +94,6 @@
 
   --radius: 0.75rem;
 
-  /* سایدبار */
   --sidebar: oklch(0.14 0 0);
   --sidebar-foreground: oklch(0.85 0.01 85);
   --sidebar-primary: oklch(0.78 0.15 85);
@@ -115,7 +104,6 @@
   --sidebar-ring: oklch(0.78 0.15 85);
 }
 
-/* ─── حالت .dark (اگه جایی کلاس dark گذاشته شد، همون تم رو نگه داره) ─── */
 .dark {
   --background: oklch(0.1 0 0);
   --foreground: oklch(0.93 0.015 85);
@@ -155,22 +143,25 @@
     @apply border-border outline-ring/50;
   }
 
-  body {
-    @apply bg-background text-foreground;font-feature-settings: "kern" 1, "liga" 1;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
   html {
     @apply font-sans;
-    /* اسکرول نرم */
     scroll-behavior: smooth;
   }
 
-  /* ─── تایپوگرافی پایه ─── */
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+    font-feature-settings: "kern" 1, "liga" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background:
+      radial-gradient(circle at top right, oklch(0.78 0.15 85 / 12%), transparent 30%),
+      radial-gradient(circle at bottom left, oklch(0.78 0.15 85 / 8%), transparent 24%),
+      var(--background);
+  }
+
   h1, h2, h3, h4, h5, h6 {
     @apply font-bold tracking-tight;
-    color: oklch(0.93 0.015 85); /* کرم گرم */
+    color: oklch(0.93 0.015 85);
   }
 
   h1 { @apply text-3xl md:text-4xl; }
@@ -179,19 +170,22 @@
 
   p {
     @apply leading-relaxed;
-    color: oklch(0.78 0.008 85); /* خاکستری گرم - خوانا */
+    color: oklch(0.78 0.008 85);
   }
 
   a {
     @apply transition-colors duration-200;
-    color: oklch(0.78 0.15 85); /* طلایی */
+    color: oklch(0.78 0.15 85);
   }
 
   a:hover {
     color: oklch(0.85 0.15 85);
   }
 
-  /* ─── اسکرول‌بار سفارشی ─── */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
@@ -210,20 +204,16 @@
     background: oklch(0.78 0.15 85 / 80%);
   }
 
-  /* ─── انتخاب متن ─── */
   ::selection {
     background: oklch(0.78 0.15 85 / 30%);
     color: oklch(0.95 0.02 85);
   }
 
-  /* ─── input‌ها ─── */
   input, textarea, select {
     @apply bg-muted text-foreground border-border;
     color-scheme: dark;
   }
 
-  /* مرورگرها option‌ها رو با تم خود سیستم (متن مشکی روی سفید) رندر می‌کنن؛
-     این‌ها مجبورشون می‌کنه از تم تیره پیروی کنن */
   option {
     background-color: oklch(0.16 0 0);
     color: oklch(0.93 0.015 85);
@@ -234,16 +224,13 @@
     color: oklch(0.5 0.005 85);
   }
 
-  /* ─── focus ─── */
   :focus-visible {
     outline: 2px solid oklch(0.78 0.15 85 / 70%);
     outline-offset: 2px;
   }
 }
 
-/* ─── کلاس‌های ابزاری کافه ─── */
 @layer utilities {
-  /* گرادینت طلایی اصلی (روی دکمه‌ها، آیکون‌ها و...) */
   .gold-gradient {
     background: linear-gradient(
       135deg,
@@ -253,7 +240,6 @@
     );
   }
 
-  /* پنل شیشه‌ای (frosted glass) برای هدر، ساید‌بار، کارت‌ها و مودال‌ها */
   .glass {
     background: oklch(0.2 0.005 85 / 55%);
     backdrop-filter: blur(20px) saturate(140%);
@@ -261,7 +247,6 @@
     border: 1px solid oklch(1 0 0 / 6%);
   }
 
-  /* گلوی طلایی */
   .glow-gold {
     box-shadow:
       0 0 20px oklch(0.78 0.15 85 / 20%),
@@ -272,7 +257,6 @@
     box-shadow: 0 0 10px oklch(0.78 0.15 85 / 25%);
   }
 
-  /* بردر طلایی gradient */
   .border-gold-gradient {
     border: 1px solid transparent;
     background-clip: padding-box;
@@ -288,14 +272,12 @@
     pointer-events: none;
   }
 
-  /* کارت شیشه‌ای تیره */
   .glass-dark {
     background: oklch(0.15 0 0 / 80%);
     backdrop-filter: blur(12px);
     border: 1px solid oklch(1 0 0 / 8%);
   }
 
-  /* متن طلایی gradient */
   .text-gold-gradient {
     background: linear-gradient(
       135deg,
@@ -307,7 +289,6 @@
     background-clip: text;
   }
 
-  /* مخفی کردن اسکرول‌بار (برای تب‌های دسته‌بندی) */
   .scrollbar-none {
     scrollbar-width: none;
     -ms-overflow-style: none;
@@ -316,7 +297,6 @@
     display: none;
   }
 
-  /* خط جداکننده طلایی */
   .divider-gold {
     height: 1px;
     background: linear-gradient(
@@ -325,5 +305,177 @@
       oklch(0.78 0.15 85 / 50%),
       transparent
     );
+  }
+}
+
+
+/* loader animations for app/loading.tsx */
+.loader {
+  display: flex;
+  margin: 0.25em 0;
+}
+
+.dash {
+  animation: dashArray 2s ease-in-out infinite, dashOffset 2s linear infinite;
+}
+
+.spin {
+  animation: spinDashArray 2s ease-in-out infinite, spin 8s ease-in-out infinite, dashOffset 2s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes dashArray {
+  0% {
+    stroke-dasharray: 0 1 359 0;
+  }
+
+  50% {
+    stroke-dasharray: 0 359 1 0;
+  }
+
+  100% {
+    stroke-dasharray: 359 1 0 0;
+  }
+}
+
+@keyframes spinDashArray {
+  0% {
+    stroke-dasharray: 270 90;
+  }
+
+  50% {
+    stroke-dasharray: 0 360;
+  }
+
+  100% {
+    stroke-dasharray: 270 90;
+  }
+}
+
+@keyframes dashOffset {
+  0% {
+    stroke-dashoffset: 365;
+  }
+
+  100% {
+    stroke-dashoffset: 5;
+  }
+}
+
+@keyframes spin {
+  0% {
+    rotate: 0deg;
+  }
+
+  12.5%,
+  25% {
+    rotate: 270deg;
+  }
+
+  37.5%,
+  50% {
+    rotate: 540deg;
+  }
+
+  62.5%,
+  75% {
+    rotate: 810deg;
+  }
+
+  87.5%,
+  100% {
+    rotate: 1080deg;
+  }
+}
+
+
+/* Uiverse-style bouncing circles loader, moved to globals so app/loading.tsx stays a Server Component. */
+.loading-wrapper {
+  width: 200px;
+  height: 72px;
+  position: relative;
+  z-index: 1;
+}
+
+.loading-circle {
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(135deg, oklch(0.88 0.14 92), oklch(0.72 0.18 74));
+  left: 15%;
+  transform-origin: 50%;
+  animation: loadingCircleBounce 0.5s alternate infinite ease;
+  box-shadow: 0 0 22px oklch(0.78 0.15 85 / 32%);
+}
+
+.loading-circle:nth-child(2) {
+  left: 45%;
+  animation-delay: 0.2s;
+}
+
+.loading-circle:nth-child(3) {
+  left: auto;
+  right: 15%;
+  animation-delay: 0.3s;
+}
+
+.loading-shadow {
+  width: 20px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: oklch(0 0 0 / 55%);
+  position: absolute;
+  top: 62px;
+  transform-origin: 50%;
+  z-index: -1;
+  left: 15%;
+  filter: blur(1px);
+  animation: loadingShadowPulse 0.5s alternate infinite ease;
+}
+
+.loading-shadow:nth-child(4) {
+  left: 15%;
+}
+
+.loading-shadow:nth-child(5) {
+  left: 45%;
+  animation-delay: 0.2s;
+}
+
+.loading-shadow:nth-child(6) {
+  left: auto;
+  right: 15%;
+  animation-delay: 0.3s;
+}
+
+@keyframes loadingCircleBounce {
+  0% {
+    top: 60px;
+    height: 5px;
+    border-radius: 50px 50px 25px 25px;
+    transform: scaleX(1.7);
+  }
+  40% {
+    height: 20px;
+    border-radius: 50%;
+    transform: scaleX(1);
+  }
+  100% {
+    top: 0%;
+  }
+}
+
+@keyframes loadingShadowPulse {
+  0% {
+    transform: scaleX(1.5);
+  }
+  40% {
+    transform: scaleX(1);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleX(0.2);
+    opacity: 0.35;
   }
 }

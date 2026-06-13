@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fa" dir="rtl">
-      <body className="bg-[#0a0a0a] text-white antialiased">
+      <body cz-shortcut-listen="true" className="min-h-screen bg-background text-white antialiased">
         {children}
         <Toaster
           position="top-center"

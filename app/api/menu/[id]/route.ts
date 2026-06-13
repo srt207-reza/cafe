@@ -3,11 +3,31 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 
-export async function DELETE(_: Request, { params }: { params: Promise<{ id: string }> }) {
-  const session = await getServerSession(authOptions);
-  if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+type RouteCtx = { params: Promise<{ id: string }> };
 
-  const { id } = await params;
-  await prisma.menuItem.delete({ where: { id } });
-  return NextResponse.json({ success: true });
+function jsonError(message: string, status = 400) {
+  return NextResponse.json({ error: message }, { status });
+}
+
+export async function DELETE(_req: Request, { params }: RouteCtx) {
+  const session = await getServerSession(authOptions);
+  if (!session) return jsonError("Unauthorized", 401);
+
+  try {
+    const { id } = await params;
+    if (!id) return jsonError("شناسه آیتم ارسال نشده است");
+
+    const item = await prisma.menuItem.findUnique({ where: { id }, select: { id: true } });
+    if (!item) return jsonError("آیتم پیدا نشد", 404);
+
+    await prisma.$transaction([
+      prisma.orderItem.deleteMany({ where: { menuItemId: id } }),
+      prisma.menuItem.delete({ where: { id } }),
+    ]);
+
+    return NextResponse.json({ success: true });
+  } catch (error) {
+    console.error("DELETE MENU ITEM ERROR:", error);
+    return jsonError("خطا در حذف آیتم", 500);
+  }
 }

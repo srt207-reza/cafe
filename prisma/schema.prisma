@@ -1,12 +1,3 @@
-// generator client {
-//   provider = "prisma-client-js"
-// }
-
-// datasource db {
-//   provider = "postgresql"
-//   url      = env("DATABASE_URL")
-// }
-
 generator client {
   provider = "prisma-client-js"
   output   = "../lib/generated/prisma"
@@ -20,6 +11,8 @@ model Admin {
   id        String   @id @default(cuid())
   username  String   @unique
   password  String
+  /// Tax rate in percentage configured by the admin (e.g., 8 means 8%)
+  taxRate   Int?
   createdAt DateTime @default(now())
 }
 
@@ -56,8 +49,31 @@ model Order {
   items     OrderItem[]
   status    OrderStatus @default(PENDING)
   total     Int
+  /// Tax rate applied for this order in percentage. When an order is created
+  /// the current global tax rate (Admin.taxRate) is copied here so it can be
+  /// referenced later even if the global rate changes.
+  tax       Int?
+  /// Optional discount applied to this order. References a Discount record.
+  discountId String?
+  discount  Discount?   @relation(fields: [discountId], references: [id], onDelete: SetNull)
   createdAt DateTime    @default(now())
   updatedAt DateTime    @updatedAt
+
+  @@index([status, createdAt])
+  @@index([discountId])
+}
+
+/// Discount represents a predefined discount that the admin can create and
+/// apply to orders. The percentage should be between 0 and 100.
+model Discount {
+  id         String   @id @default(cuid())
+  name       String
+  /// Discount percentage (0-100) if this discount is percentage-based. Optional.
+  percentage Int?
+  /// Fixed amount discount in the same currency as the order total. Optional.
+  amount     Int?
+  orders     Order[]
+  createdAt  DateTime @default(now())
 }
 
 model OrderItem {

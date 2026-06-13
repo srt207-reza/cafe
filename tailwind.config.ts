@@ -38,7 +38,18 @@ const config: Config = {
             },
         },
     },
-    plugins: [],
+    plugins: [
+        // require("tailwindcss-animate"),
+        function ({ addUtilities }: any) {
+            addUtilities({
+                ".scrollbar-hide": {
+                    "-ms-overflow-style": "none",
+                    "scrollbar-width": "none",
+                    "&::-webkit-scrollbar": { display: "none" },
+                },
+            });
+        },
+    ],
 };
 
 export default config;
